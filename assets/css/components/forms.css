@@ -1,22 +1,24 @@
-/* Forms
+/* Forms - Brutalist Style
 /* ---------------------------------------------------------- */
 
 .gh-input,
 .gh-textarea {
-    background: var(--color-bg);
+    background: var(--color-card);
     border-radius: var(--radius);
-    border: none;
-    border: solid 1px var(--color-border);
+    border: var(--border-width) solid var(--color-border);
     color: inherit;
     display: block;
     outline: 0;
     padding: 0 0.6em;
     text-decoration: none;
     width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.gh-input:focus {
+.gh-input:focus,
+.gh-textarea:focus {
     border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
 }
 
 .gh-select {
@@ -26,8 +28,8 @@
 }
 
 .gh-select option {
-    color: var(--color-primary);
-    background: var(--color-bg);
+    color: var(--color-base);
+    background: var(--color-card);
 }
 
 .gh-select:focus::-ms-value {
@@ -72,9 +74,9 @@
 
 .gh-check + label:before,
 .gh-check + label:before {
-    background: var(--color-bg);
+    background: var(--color-card);
     border-radius: var(--radius);
-    border: solid 1px var(--color-border);
+    border: var(--border-width) solid var(--color-border);
     content: '';
     display: inline-block;
     height: calc(var(--height) * 0.6);
@@ -88,21 +90,12 @@
 .gh-check:checked + label:before {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: var(--color-bg);
-    content: '✓';
+    color: #fff;
+    content: '\2713';
 }
 
 .gh-check:focus + label:before,
 .gh-check:focus + label:before {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 1px var(--color-primary);
-}
-
-
-.gh-check + label:before {
-    border-radius: var(--radius);
-}
-
-.gh-check + label:before {
-    border-radius: 100%;
+    box-shadow: 0 0 0 2px var(--color-primary);
 }

@@ -1,4 +1,4 @@
-/* Members Auth Template
+/* Members Auth Template - Brutalist Style
 /* ---------------------------------------------------------- */
 
 .gh-auth-form {
@@ -10,13 +10,15 @@
 
 .gh-auth-title {
     margin: 0 0 0.1em;
+    font-family: var(--font-heading);
     font-size: 4.2rem;
+    font-weight: 600;
 }
 
 .gh-auth-form p {
     margin: 10px 0 4vmin 0;
     font-size: 1.7rem;
-    color: rgba(0,0,0,0.6)
+    color: var(--color-muted-fg);
 }
 
 .gh-auth-form p small {
@@ -89,18 +91,22 @@ form[data-members-form].error .message-error {
     color: #fff;
     font-size: 1.4rem;
     line-height: 1.5em;
-    font-weight: 500;
+    font-weight: 600;
     text-align: center;
     background: var(--color-base);
-    border-radius: var(--radius);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 0;
+    box-shadow: var(--shadow);
 }
 form[data-members-form].success .message-success {
     background: var(--color-success);
+    border-color: var(--color-success);
 }
 form[data-members-form].error .message-error {
     color: var(--color-error);
-    background: #fff;
-    box-shadow: var(--color-error) 0 0 0 1px;
+    background: var(--color-card);
+    border-color: var(--color-error);
+    box-shadow: var(--shadow);
 }
 
 form[data-members-form] .gh-button {

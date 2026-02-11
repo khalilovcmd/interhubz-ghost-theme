@@ -1,4 +1,4 @@
-/* Read More
+/* Read More - Brutalist Style
 /* ---------------------------------------------------------- */
 
 .gh-readmore {
@@ -8,7 +8,7 @@
 
 .gh-readmore-inner {
     display: grid;
-    grid-gap: 8vmin;
+    grid-gap: 3.2rem;
     grid-template-columns: 1fr 1fr;
 }
 
@@ -19,8 +19,20 @@
 
 .gh-readmore a {
     display: flex;
+    align-items: center;
     color: currentColor;
     text-decoration: none;
+    padding: 2rem;
+    background: var(--color-card);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gh-readmore a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+    color: var(--color-primary);
 }
 
 .gh-readmore h4 {
@@ -33,6 +45,8 @@
     vertical-align: middle;
     height: 1em;
     margin: 0.15em 0 0;
+    flex-shrink: 0;
+    color: var(--color-primary);
 }
 
 .gh-readmore svg + h4,
@@ -43,6 +57,12 @@
 @media (max-width: 700px) {
     .gh-readmore {
         font-size: 1.6rem;
+    }
+    .gh-readmore-inner {
+        grid-template-columns: 1fr;
+    }
+    .gh-readmore-prev {
+        text-align: left;
     }
     .gh-readmore svg {
         margin: 0.1em 0 0;

@@ -43,10 +43,10 @@
     "devDependencies": {
         "@babel/core": "^7.21.0",
         "@babel/preset-env": "^7.20.2",
-        "@rollup/plugin-babel": "^6.0.3",
+        "@rollup/plugin-babel": "^6.1.0",
         "@rollup/plugin-commonjs": "^29.0.0",
         "@rollup/plugin-node-resolve": "^16.0.0",
-        "@rollup/plugin-terser": "^0.4.0",
+        "@rollup/plugin-terser": "^0.4.4",
         "bestzip": "^2.2.1",
         "postcss": "^8.4.24",
         "postcss-import": "^16.0.0",

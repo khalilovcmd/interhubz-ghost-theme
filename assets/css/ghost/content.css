@@ -1,5 +1,3 @@
-
-
 /* Content grid
 /* ---------------------------------------------------------- */
 
@@ -44,6 +42,37 @@
     margin-top: 4vmin;
 }
 
+/* Content headings get primary color accent */
+.gh-content h2,
+.gh-content h3,
+.gh-content h4 {
+    color: var(--color-base);
+}
+
+.gh-content h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 0.8em;
+    background: var(--color-primary);
+    margin-right: 0.4em;
+    vertical-align: baseline;
+}
+
+/* Content links use primary with underline */
+.gh-content a:not([class]) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: hsla(220, 90%, 56%, 0.3);
+    text-underline-offset: 2px;
+    transition: text-decoration-color 0.15s ease;
+}
+
+.gh-content a:not([class]):hover {
+    text-decoration-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
 .gh-content [id]:not(:first-child) {
     margin: 1.5em 0 0;
 }
@@ -62,10 +91,10 @@
 .gh-canvas > ul,
 .gh-canvas > dl,
 .gh-canvas > p {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 2rem;
-    line-height: 1.6em;
+    font-size: 1.9rem;
+    line-height: 1.7em;
 }
 
 .gh-content > ul,
@@ -84,17 +113,18 @@
 
 .gh-content blockquote {
     position: relative;
-    font-style: italic;
+    font-style: normal;
+    padding: 2rem 2.5rem;
+    background: var(--color-muted);
+    border-left: var(--border-width-thick) solid var(--color-primary);
+    border-top: var(--border-width) solid var(--color-border);
+    border-right: var(--border-width) solid var(--color-border);
+    border-bottom: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-sm);
 }
 
 .gh-content blockquote::before {
-    content: "";
-    position: absolute;
-    left: -1.5em;
-    top: 0;
-    bottom: 0;
-    width: 0.3rem;
-    background: var(--color-primary);
+    display: none;
 }
 
 @media (max-width: 650px) {
@@ -103,11 +133,7 @@
     .gh-canvas ul,
     .gh-canvas dl,
     .gh-canvas p {
-        font-size: 1.8rem;
-    }
-
-    .gh-content blockquote::before {
-        left: -4vmin;
+        font-size: 1.7rem;
     }
 }
 
@@ -126,34 +152,38 @@
 figcaption {
     padding: 1.5rem 1.5rem 0;
     text-align: center;
-    color: rgba(0,0,0,0.5);
+    color: var(--color-muted-fg);
     font-weight: 600;
     font-size: 1.3rem;
     line-height: 1.4em;
 }
 
 figcaption strong {
-    color: rgba(0,0,0,0.8);
+    color: var(--color-base);
 }
 
 .gh-canvas :not(pre) code {
     vertical-align: middle;
     padding: 0.15em 0.4em 0.15em;
-    border: #e1eaef 1px solid;
+    border: var(--border-width) solid var(--color-border);
+    font-family: var(--font-mono);
     font-weight: 400 !important;
-    font-size: 0.9em;
+    font-size: 0.85em;
     line-height: 1em;
-    color: #dc0050;
-    background: #f0f6f9;
-    border-radius: 0.25em;
+    color: var(--color-primary);
+    background: var(--color-muted);
+    border-radius: 0;
 }
 
 .gh-canvas > pre {
     overflow: scroll;
     padding: 16px 20px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 5px;
-    box-shadow: 0 2px 6px -2px rgba(0,0,0,.1), 0 0 1px rgba(0,0,0,.4);
+    font-family: var(--font-mono);
+    background: var(--color-base);
+    color: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow);
+    border-radius: 0;
 }
 
 .kg-embed-card {
@@ -172,6 +202,8 @@ figcaption strong {
 
 .kg-image-card img {
     margin: auto;
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow);
 }
 
 
@@ -195,40 +227,47 @@ figcaption strong {
 }
 
 
-/* Tables
+/* Tables - Brutalist Style
 /* ---------------------------------------------------------- */
 
 .gh-content table {
     border-collapse: collapse;
     width: 100%;
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-sm);
 }
 
 .gh-content th {
-    padding: 0.5em 0.8em;
+    padding: 0.6em 0.8em;
     text-align: left;
-    font-size: .75em;
+    font-family: var(--font-heading);
+    font-size: .8em;
+    font-weight: 600;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-base);
+    color: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
 }
 
 .gh-content td {
-    padding: 0.4em 0.7em;
+    padding: 0.5em 0.8em;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .gh-content tbody tr:nth-child(2n + 1) {
-    background-color: rgba(0,0,0,0.1);
+    background-color: var(--color-muted);
     padding: 1px;
 }
 
 .gh-content tbody tr:nth-child(2n + 2) td:last-child {
-    box-shadow:
-        inset 1px 0 rgba(0,0,0,0.1),
-        inset -1px 0 rgba(0,0,0,0.1);
+    box-shadow: none;
 }
 
 .gh-content tbody tr:nth-child(2n + 2) td {
-    box-shadow: inset 1px 0 rgba(0,0,0,0.1);
+    box-shadow: none;
 }
 
 .gh-content tbody tr:last-child {
-    border-bottom: 1px solid rgba(0,0,0,.1);
+    border-bottom: none;
 }
